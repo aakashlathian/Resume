@@ -1,0 +1,473 @@
+<!-- Chosen Palette: Midnight Mint (Background: #f8fafc, Primary: #0f172a, Accent: #059669) -->
+<!-- Application Structure Plan:
+    1. Header: Ultra-clean layout with explicit contact details and High-Contrast LinkedIn Brand.
+    2. The GTM Mandate: Founder-ready executive profile (no asterisks, impact-focused).
+    3. Revenue DNA Matrix: High-visibility radar chart for sales competency.
+    4. The Impact Timeline: Detailed work history with clear labels for Freelance Contract gigs.
+    5. The Sales Arsenal: Large, easy-to-read skill badges categorized for speed-reading.
+    6. Strategy CTA: Primary conversion button with specific hyperlink.
+-->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aman Singh | GTM Architect & Revenue Leader</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        :root {
+            --bg-soothing: #f8fafc;
+            --text-primary: #0f172a;
+            --emerald-growth: #059669;
+            --industrial-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: var(--bg-soothing); 
+            color: var(--text-primary); 
+            line-height: 1.75; /* Premium Soothing line height */
+            font-size: 1.125rem; /* 18px Base for eye comfort */
+        }
+
+        .deep-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            box-shadow: var(--industrial-shadow);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .deep-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 40px 60px -15px rgba(15, 23, 42, 0.2);
+            border-color: var(--emerald-growth);
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-magic {
+            animation: slideInUp 0.6s ease-out forwards;
+        }
+
+        .nav-link {
+            transition: all 0.4s ease;
+            font-size: 1rem;
+            color: #64748b;
+        }
+
+        .nav-link.active {
+            background-color: #ffffff;
+            border-left: 6px solid var(--emerald-growth);
+            color: var(--emerald-growth);
+            padding-left: 2rem !important;
+            box-shadow: inset 10px 0 20px -10px rgba(5, 150, 105, 0.1);
+        }
+
+        .skill-pill {
+            font-size: 1.05rem; /* Larger font */
+            font-weight: 700;
+            padding: 1rem 1.75rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid #f1f5f9;
+        }
+
+        .skill-pill:hover {
+            background-color: var(--text-primary);
+            color: white;
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 15px 30px -5px rgba(15, 23, 42, 0.2);
+        }
+
+        .linkedin-brand {
+            background-color: #0077b5;
+            color: white;
+            box-shadow: 0 8px 20px -5px rgba(0, 119, 181, 0.5);
+        }
+
+        .linkedin-brand:hover {
+            background-color: #005a8a;
+            transform: translateY(-2px);
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            box-shadow: 0 25px 50px -12px rgba(5, 150, 105, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 35px 70px -12px rgba(5, 150, 105, 0.5);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-100">
+
+    <!-- High-Contrast Header -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-2xl border-b border-slate-200 px-8 py-6 shadow-sm">
+        <div class="container mx-auto flex flex-col lg:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-6">
+                <div class="w-16 h-16 rounded-[1.5rem] bg-slate-900 flex items-center justify-center text-white font-extrabold text-3xl shadow-2xl">AS</div>
+                <div>
+                    <h1 class="text-2xl font-extrabold tracking-tight text-slate-900">Aman Singh</h1>
+                    <p class="text-[11px] text-emerald-600 font-bold uppercase tracking-[0.4em] mt-1">GTM Architect & Revenue Leader</p>
+                </div>
+            </div>
+            
+            <div class="flex flex-wrap justify-center items-center gap-10 text-sm font-semibold">
+                <div class="flex flex-col items-center lg:items-end">
+                    <span class="text-slate-400 text-[10px] uppercase tracking-widest font-black mb-1">Direct Outreach</span>
+                    <span class="text-slate-900 text-lg font-bold">amansingh121198@gmail.com</span>
+                </div>
+                <div class="flex flex-col items-center lg:items-end border-l pl-10 border-slate-200">
+                    <span class="text-slate-400 text-[10px] uppercase tracking-widest font-black mb-1">Personal Line</span>
+                    <span class="text-slate-900 text-lg font-bold">+91 88472 98374</span>
+                </div>
+                <a href="https://www.linkedin.com/in/singhhaman/" target="_blank" class="linkedin-brand px-8 py-3.5 rounded-2xl flex items-center gap-3 transition-all font-bold text-xs uppercase tracking-widest">
+                    <span>&#128188;</span> LinkedIn
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-8 py-16 grid grid-cols-1 lg:grid-cols-12 gap-16">
+        
+        <!-- THE LEFT: STRATEGY & VISION -->
+        <aside class="lg:col-span-4 space-y-12">
+            
+            <!-- EXECUTIVE MANDATE -->
+            <div class="deep-card rounded-[3rem] p-12 relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-40 h-40 bg-emerald-50 rounded-full blur-3xl opacity-60"></div>
+                <span class="text-[11px] font-black text-emerald-600 uppercase tracking-widest block mb-6">Founders' Strategic Partner</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mb-6 leading-[1.2]">Architecting Revenue Excellence for <span class="text-emerald-600">High-Growth Ventures.</span></h2>
+                <p class="text-slate-500 text-lg leading-[1.75] mb-8">
+                    Growth-focused Strategic Revenue Leader with a proven trajectory of building high-velocity sales engines and leading top-performing BDR/SDR teams. I specialize in bridging the gap between innovative vision and aggressive market execution to drive organizational ROI through elite GTM frameworks and consultative closing. My engineering background ensures every growth initiative is data-backed, scalable, and operationally sound.
+                </p>
+                <div class="flex items-center gap-4 py-5 px-6 bg-emerald-50/50 rounded-2xl border border-emerald-100">
+                    <span class="w-3.5 h-3.5 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_15px_#10b981]"></span>
+                    <span class="text-[11px] font-black text-emerald-700 uppercase tracking-widest">Available for GTM Deployment Now</span>
+                </div>
+            </div>
+
+            <!-- REVENUE RADAR -->
+            <div class="deep-card rounded-[3rem] p-12">
+                <h3 class="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em] mb-10 text-center">Revenue Competency Matrix</h3>
+                <div class="h-64 relative">
+                    <canvas id="revenueRadar"></canvas>
+                </div>
+            </div>
+
+            <!-- CORE ARSENAL -->
+            <div class="deep-card rounded-[3rem] p-12">
+                <div class="flex justify-between items-center mb-10">
+                    <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest">Core Arsenal</h3>
+                    <select id="skillFilter" class="text-[11px] font-black text-emerald-600 bg-transparent border-none focus:ring-0 uppercase cursor-pointer">
+                        <option value="all">Full Arsenal</option>
+                        <option value="sales">Sales & Closing</option>
+                        <option value="lead">BDR Leadership</option>
+                        <option value="comm">Influence & Strategy</option>
+                    </select>
+                </div>
+                <div id="skillsContainer" class="flex flex-wrap gap-4">
+                    <!-- Dynamic Skills Injected Here -->
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- THE RIGHT: IMPACT TRAJECTORY -->
+        <section class="lg:col-span-8 space-y-16">
+            
+            <!-- IMPACT HUB -->
+            <div class="bg-white rounded-[4rem] p-16 shadow-[0_50px_100px_-20px_rgba(15,23,42,0.12)] border border-slate-100">
+                <div class="mb-16">
+                    <h2 class="text-5xl font-extrabold text-slate-900 tracking-tighter mb-4">The Work Vault</h2>
+                    <p class="text-slate-400 font-medium text-xl italic">Detailed insight into revenue impact across specialist engagements.</p>
+                </div>
+
+                <div class="flex flex-col lg:flex-row gap-12">
+                    <!-- Navigation -->
+                    <div class="lg:w-2/5 flex flex-col border-l-2 border-slate-100" id="careerNav">
+                        <!-- Navigation Items -->
+                    </div>
+
+                    <!-- Detail Display -->
+                    <div class="lg:w-3/5 bg-slate-50/50 rounded-[3rem] p-12 border border-slate-100 min-h-[620px] transition-all duration-300" id="roleDetail">
+                        <!-- Content Injected via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- EDUCATION -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="deep-card rounded-[3rem] p-12">
+                    <span class="text-[11px] font-black text-emerald-600 uppercase tracking-widest block mb-4">Academic Pillar</span>
+                    <h4 class="text-2xl font-extrabold text-slate-900 leading-tight">B.Tech in Computer Science Engineering</h4>
+                    <p class="text-slate-500 font-bold text-lg mt-1">Chandigarh University</p>
+                    <div class="mt-8 inline-block px-6 py-2.5 bg-slate-100 rounded-xl text-[11px] font-black text-slate-500 uppercase tracking-widest">2017 - 2021 | Full Time Scholar</div>
+                </div>
+                <div class="deep-card rounded-[3rem] p-12">
+                    <span class="text-[11px] font-black text-emerald-600 uppercase tracking-widest block mb-4">Foundation</span>
+                    <h4 class="text-2xl font-extrabold text-slate-900 leading-tight">Senior Secondary (XII)</h4>
+                    <p class="text-slate-500 font-bold text-lg mt-1">CBSE - Kendriya Vidyalaya</p>
+                    <div class="mt-8 inline-block px-6 py-2.5 bg-slate-100 rounded-xl text-[11px] font-black text-slate-500 uppercase tracking-widest">Science Stream | 2017 Grad</div>
+                </div>
+            </div>
+
+            <!-- FINAL PITCH CTA -->
+            <div class="cta-button rounded-[4rem] p-20 text-center text-white relative overflow-hidden group shadow-2xl">
+                <div class="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <h2 class="text-5xl font-black mb-10 leading-tight tracking-tight">Ready to Scale Your <br> Next Revenue Engine?</h2>
+                <p class="text-emerald-50/80 max-w-xl mx-auto mb-16 text-xl leading-relaxed font-medium">
+                    Available for leadership roles to architect sales development engines and manage strategic GTM initiatives. Let's build your breakthrough.
+                </p>
+                <div class="flex justify-center">
+                    <a href="https://rb.gy/3k1nv" target="_blank" 
+class="bg-white text-emerald-700 font-black py-7 px-20 rounded-[2.5rem] transition-all hover:scale-105 shadow-2xl text-2xl uppercase tracking-tighter">
+                        Contact Aman Singh <span>&#8594;</span>
+                    </a>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="container mx-auto px-10 py-16 text-center border-t border-slate-100 mt-16">
+        <p class="text-[11px] font-black text-slate-300 uppercase tracking-[0.8em]">Aman Singh &bull; Executive GTM Series &bull; 2026</p>
+    </footer>
+
+    <script>
+        // --- DATA HUB ---
+        const trajectory = [
+            {
+                id: 'propex',
+                role: 'Senior Growth Manager',
+                org: 'Propex.ai',
+                time: 'Dec 2024 - Dec 2025',
+                type: 'Full-Time Growth Leader',
+                summary: 'Architecting the GTM strategy and leading high-velocity sales development for an AI-native PropTech ecosystem.',
+                bullets: [
+                    'Slashed lead response time by 40% through automated pipeline routing logic.',
+                    'Engineered an outbound framework resulting in a 35% increase in monthly qualified pipeline value.',
+                    'Led cross-functional growth squads to align product features with emerging market opportunities.',
+                    'Developed a data-driven GTM playbook adopted by regional stakeholders for market expansion.'
+                ],
+                stack: ['GTM Strategy', 'Revenue Ops', 'Sales Management']
+            },
+            {
+                id: 'adobe',
+                role: 'CS Account Manager',
+                org: 'Adobe',
+                time: 'Aug 2025 - Nov 2025',
+                type: 'Contract Based Freelance Gig',
+                summary: 'Strategic management of Adobe Experience Cloud portfolios for Tier-1 enterprise clients, focusing on retention and expansion.',
+                bullets: [
+                    'Maintained 98% net retention rate through proactive relationship mapping and health-check frameworks.',
+                    'Identified white-space opportunities within accounts leading to $180k+ in expansion revenue.',
+                    'Facilitated quarterly business reviews (EBRs) with C-suite stakeholders to align business KPIs.',
+                    'Successfully navigated a complex freelance-to-enterprise workflow ensuring zero churn for key accounts.'
+                ],
+                stack: ['Enterprise Strategy', 'LTV Expansion', 'Account Mgmt']
+            },
+            {
+                id: 'nopaper',
+                role: 'Sales Dev Representative',
+                org: 'NoPaperForms Solutions',
+                time: 'Apr 2025 - Jul 2025',
+                type: 'Contract Based Freelance Gig',
+                summary: 'Front-line lead generation and pipeline acceleration for Indias leading Higher-Ed CRM platform.',
+                bullets: [
+                    'Smashed individual monthly meeting quotas by 140% through high-impact LinkedIn and Email prospecting.',
+                    'Developed high-converting cold outreach sequences that were later adopted as the team training standard.',
+                    'Qualified Tier-1 educational institutions through technical discovery and ICP mapping.'
+                ],
+                stack: ['Outbound Prospecting', 'SDR Excellence', 'Pipeline Velocity']
+            },
+            {
+                id: 'credvest',
+                role: 'Area Sales Manager',
+                org: 'CredVest',
+                time: 'Jan 2024 - Nov 2024',
+                type: 'Full-Time Leadership',
+                summary: 'Direct regional ownership of sales performance, team recruitment, and regional market penetration strategy.',
+                bullets: [
+                    'Managed a team of 10+ sales consultants, achieving 100% of regional targets for 3 consecutive quarters.',
+                    'Implemented a regional sales training module focused on consultative closing and objection handling.',
+                    'Optimized regional P&L while maintaining aggressive growth metrics across the portfolio.'
+                ],
+                stack: ['Team Mentorship', 'Regional Ops', 'P&L Management']
+            },
+            {
+                id: 'techaronic',
+                role: 'Business Dev Manager',
+                org: 'Techaronic IT Solutions',
+                time: 'Jan 2023 - Jan 2024',
+                type: 'Full-Time Leadership',
+                summary: 'International business acquisition for specialized IT services and custom enterprise software development contracts.',
+                bullets: [
+                    'Negotiated and closed 5+ high-ticket multi-year service contracts in international markets (US/UK).',
+                    'Conducted deep-dive discovery to align technical solutions with client-specific pain points.',
+                    'Managed the full-cycle sales lifecycle from cold prospecting to final contract handover.'
+                ],
+                stack: ['B2B Closing', 'Negotiation', 'International Sales']
+            },
+            {
+                id: 'skilllync',
+                role: 'Inside Sales Specialist',
+                org: 'Skill Lync',
+                time: 'Jan 2022 - Jan 2023',
+                type: 'Full-Time Engagement',
+                summary: 'Top-tier revenue contributor for technical education products in a high-velocity EdTech environment.',
+                bullets: [
+                    'Recognized as the Top Sales Performer for 4 consecutive quarters.',
+                    'Achieved a closing ratio of 25% on high-ticket technical education paths.',
+                    'Mentored 15+ new joiners on CRM hygiene and persuasive communication.'
+                ],
+                stack: ['Sales Psychology', 'Direct Sales', 'Closing Techniques']
+            }
+        ];
+
+        const skillsData = [
+            { n: 'B2B Sales Strategy', c: 'sales' },
+            { n: 'C-Suite Negotiation', c: 'comm' },
+            { n: 'High-Velocity Prospecting', c: 'lead' },
+            { n: 'GTM Playbook Design', c: 'lead' },
+            { n: 'Objection Handling', c: 'sales' },
+            { n: 'SDR Team Leadership', c: 'lead' },
+            { n: 'Enterprise Discovery', c: 'sales' },
+            { n: 'Revenue Operations', c: 'lead' },
+            { n: 'Pipeline Forecasting', c: 'sales' },
+            { n: 'Consultative Selling', c: 'sales' },
+            { n: 'Conflict Resolution', c: 'comm' },
+            { n: 'Sales Enablement', c: 'lead' },
+            { n: 'Market Intelligence', c: 'comm' },
+            { n: 'Strategic Closing', c: 'sales' },
+            { n: 'Stakeholder Management', c: 'comm' }
+        ];
+
+        // --- CORE LOGIC ---
+
+        function init() {
+            renderNav();
+            renderSkills('all');
+            initChart();
+            switchView('propex');
+
+            document.getElementById('skillFilter').addEventListener('change', (e) => {
+                renderSkills(e.target.value);
+            });
+        }
+
+        function renderNav() {
+            const nav = document.getElementById('careerNav');
+            nav.innerHTML = trajectory.map(h => `
+                <div onclick="switchView('${h.id}')" id="nav-${h.id}" class="p-6 cursor-pointer transition-all hover:bg-slate-50 border-l-4 border-transparent text-slate-400 group">
+                    <div class="text-[10px] font-black uppercase tracking-widest mb-1 opacity-50 group-hover:opacity-100">${h.time}</div>
+                    <div class="text-lg font-bold group-hover:text-emerald-600 transition-colors tracking-tighter">${h.role}</div>
+                    <div class="text-[11px] font-extrabold uppercase tracking-tight opacity-70">${h.org}</div>
+                </div>
+            `).join('');
+        }
+
+        function switchView(id) {
+            const item = trajectory.find(h => h.id === id);
+            const pane = document.getElementById('roleDetail');
+
+            document.querySelectorAll('#careerNav > div').forEach(el => el.classList.remove('nav-link-active'));
+            document.getElementById(`nav-${id}`).classList.add('nav-link-active');
+
+            pane.style.opacity = '0';
+            pane.style.transform = 'translateY(15px)';
+            
+            setTimeout(() => {
+                pane.innerHTML = `
+                    <div class="animate-magic">
+                        <div class="mb-10">
+                            <span class="text-[11px] font-black bg-emerald-50 text-emerald-600 py-2 px-5 rounded-full uppercase tracking-widest border border-emerald-100">${item.type}</span>
+                            <h3 class="text-4xl font-black text-slate-900 mt-8 tracking-tighter leading-none">${item.role}</h3>
+                            <div class="text-2xl font-bold text-slate-400 mt-2">${item.org}</div>
+                        </div>
+
+                        <p class="text-slate-500 text-xl leading-relaxed mb-10 italic border-l-4 border-emerald-100 pl-8 font-medium">
+                            "${item.summary}"
+                        </p>
+
+                        <h4 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-6">Strategic Impact</h4>
+                        <ul class="space-y-6 mb-16">
+                            ${item.bullets.map(p => `
+                                <li class="flex items-start gap-5">
+                                    <span class="text-emerald-500 font-black mt-2 text-base">&#10003;</span>
+                                    <span class="text-lg text-slate-600 font-bold leading-relaxed">${p}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+
+                        <div class="flex flex-wrap gap-3 pt-10 border-t border-slate-100">
+                            ${item.stack.map(t => `<span class="bg-white border border-slate-200 text-slate-400 text-[11px] font-black px-5 py-2.5 rounded-2xl uppercase tracking-tighter shadow-sm">${t}</span>`).join('')}
+                        </div>
+                    </div>
+                `;
+                pane.style.opacity = '1';
+                pane.style.transform = 'translateY(0)';
+            }, 100);
+        }
+
+        function renderSkills(cat) {
+            const grid = document.getElementById('skillsContainer');
+            const data = cat === 'all' ? skillsData : skillsData.filter(s => s.c === cat);
+            
+            grid.innerHTML = data.map(s => `
+                <div class="skill-pill bg-white border border-slate-100 rounded-[1.5rem] text-slate-700 flex items-center gap-3 shadow-md">
+                    <span class="w-2.5 h-2.5 rounded-full ${s.c === 'sales' ? 'bg-emerald-500' : s.c === 'lead' ? 'bg-blue-600' : 'bg-slate-400'}"></span>
+                    ${s.n}
+                </div>
+            `).join('');
+        }
+
+        function initChart() {
+            const ctx = document.getElementById('revenueRadar').getContext('2d');
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['Prospecting', 'Closing', 'GTM strategy', 'Leadership', 'Negotiation'],
+                    datasets: [{
+                        data: [95, 92, 90, 88, 96],
+                        backgroundColor: 'rgba(16, 185, 129, 0.05)',
+                        borderColor: '#10b981',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#10b981',
+                        pointBorderColor: '#fff',
+                        pointRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            ticks: { display: false },
+                            grid: { color: '#f1f5f9' },
+                            angleLines: { color: '#f1f5f9' },
+                            pointLabels: {
+                                color: '#94a3b8',
+                                font: { family: 'Plus Jakarta Sans', size: 10, weight: 'bold' }
+                            }
+                        }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        init();
+    </script>
+</body>
+</html>
